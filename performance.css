@@ -1,0 +1,92 @@
+/* ===================================
+   Performance Optimizations
+   =================================== */
+
+/* Reduce layout shifts */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Optimize font loading */
+@font-face {
+    font-display: swap;
+}
+
+/* Smooth scrolling optimization */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* GPU acceleration hints */
+.card,
+.btn,
+.project-card,
+.milestone,
+.impact-stat,
+.stat-item,
+.service-icon {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Optimize repaints */
+.floating-orb {
+    will-change: transform;
+    contain: layout style paint;
+}
+
+.hero-content {
+    will-change: transform, opacity;
+}
+
+/* Prevent text selection during animations */
+.card:active,
+.btn:active {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Optimize backdrop filters */
+@supports (backdrop-filter: blur(12px)) {
+
+    .card,
+    .navbar {
+        backdrop-filter: blur(12px);
+    }
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+
+    .card,
+    .navbar {
+        background: rgba(30, 41, 59, 0.95);
+    }
+}
+
+/* Contain layout for better performance */
+.section {
+    contain: layout style;
+}
+
+/* Optimize will-change usage - remove after animation */
+.card:not(:hover),
+.btn:not(:hover),
+.project-card:not(:hover) {
+    will-change: auto;
+}
